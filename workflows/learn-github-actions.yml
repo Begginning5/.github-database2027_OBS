@@ -15,6 +15,11 @@ on:
       - 'docs/2026/**'
 # Group together all the jobs that run in the learn-github-actions workflow.
 jobs:
+# Referencing a container on Docker Hub. 
+  my_first_job:
+    steps:
+      - name: My first step
+        uses: docker://alpine:3.8
 # Defines a job named check-bots-version. The child keys will define properties of the job. 
   check-bats-version:
 # Configures the job to run on the latest version of an Ubuntu Linux runner. 
