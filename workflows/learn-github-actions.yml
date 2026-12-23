@@ -1,15 +1,36 @@
 name: learn-github-actions
-fun-name: ${{ github.Begginning5 }} is learning GitHub Actions
-on: [push] 
+# If the name of the file is omitted, the name of the workflow file will be used instead.
+run-name: ${{ github.Begginning5 }} is learning GitHub Actions 
+# specifies the trigger for this workflow.  this eample uses the push event, so a workflow run is triggered every time someone pushes a change to the repository or merges a pull request.  This is triggered by a push to every branch.
+# for examples of pushes to specific branches
+# on.<push|pull_request|pull_request_target>.
+#<paths|paths-ignore>
+on:
+  push:
+    paths:
+      - '**.js'
+      - '**.cpp'
+      -!sub-project/docs/**'
+    paths-ignore:
+      - 'docs/2026/**'
+# Group together all the jobs that run in the learn-github-actions workflow.
 jobs:
+# Defines a job named check-bots-version. The child keys will define properties of the job. 
   check-bats-version:
+# Configures the job to run on the latest version of an Ubuntu Linux runner. 
     runs-on: ubunu-latest
+# Groups together all the steps that run in the check-bots-version job.  Each item nested under this section is a separate action or shell script.
     steps:
+# This is an action that checks out your repository onto the runner, allowing you to run scripts or other actions against your code. 
+# *You should use the "checkout" action any time your workflow will use the repository's code.
       - uses: actions/checkout@v6
+# This step uses the actions/setup-node@v7 action to install the specified version of the Node.js. (This puts both the node and npm commands in your path. 
       - uses: actions/setup-node@v?
         with:
           node-version: '24'
+# The "run" keyword tells the job to execute a command on the runner.  In this case, you are using npm to install the bots software testing package.
       - run: npm install -g bats
+# run the bats command with a parameter that outputs the software version. 
       - run: bats -version:
              runs-on: ubuntu-latest
              steps: 
@@ -18,3 +39,6 @@ jobs:
                    node-version '24'
                - run: npm install -g bats
                - run: bats -v
+
+# When your workflow is triggered, a workflow run is created that executes the workflow.  After a workflow run has started, you can see a visualization graph of the run's progress and view each step's activity on GitHub. 
+# Browsing the Marketplace actions in the workflow editor.  -> You can search and browse actions directly in your repository's workflow editor.  You can use the sidebar to search for specific actions,  view featured actions, and browse featured categories.  You can also view the number of stars an action has received fron the FitHub community. 
