@@ -42,3 +42,5 @@ jobs:
 
 # When your workflow is triggered, a workflow run is created that executes the workflow.  After a workflow run has started, you can see a visualization graph of the run's progress and view each step's activity on GitHub. 
 # Browsing the Marketplace actions in the workflow editor.  -> You can search and browse actions directly in your repository's workflow editor.  You can use the sidebar to search for specific actions,  view featured actions, and browse featured categories.  You can also view the number of stars an action has received fron the FitHub community. 
+# actions defined in the same repository where your workflow file uses the action, you can reference the action with the $/path/to/dir syntax in your workflow file.  The $/ syntax is not available in the GitHub Enterprise Server.
+# uses: $/path/to/dir
